@@ -58,10 +58,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="relative z-0 flex min-h-dvh flex-col">
             <Header />
             <main className="flex-1">{children}</main>
-            <footer className="mx-auto w-full max-w-5xl px-5 pb-10 pt-2 sm:px-8">
-              <p className="font-sans text-xs tracking-wide text-ink-muted">
-                PasteWin · private by design · free-tier friendly
-              </p>
+            <footer className="mx-auto w-full max-w-5xl px-5 pb-10 pt-6 sm:px-8">
+              <div className="grid max-w-xl gap-2 border-t border-border-subtle pt-6">
+                <p className="font-sans text-xs leading-relaxed tracking-wide text-ink-muted">
+                  Pastes are private by design—we never sell your data, and no
+                  one at PasteWin reads your content. Links stay with you; we
+                  don’t share them.
+                </p>
+                <p className="font-sans text-xs tracking-wide text-ink-muted">
+                  Created by{" "}
+                  <span className="text-ink">Hamza Badar</span>
+                  <span aria-hidden> · </span>
+                  free-tier friendly
+                </p>
+              </div>
             </footer>
           </div>
         </ThemeProvider>
