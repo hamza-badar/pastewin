@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PinMark } from "./PinMark";
+import { ClipMark } from "./ClipMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -9,7 +9,7 @@ export function Header() {
         href="/"
         className="group inline-flex items-center gap-2.5 no-underline"
       >
-        <PinMark className="h-7 w-7 shrink-0 text-accent transition-opacity group-hover:opacity-80 sm:h-8 sm:w-8" />
+        <ClipMark className="h-7 w-7 shrink-0 text-accent transition-opacity group-hover:opacity-80 sm:h-8 sm:w-8" />
         <span className="inline-flex items-baseline gap-2">
           <span className="font-display text-[2rem] leading-none tracking-tight text-ink transition-opacity group-hover:opacity-80 sm:text-[2.35rem]">
             PasteWin
