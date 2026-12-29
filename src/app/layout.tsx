@@ -30,6 +30,10 @@ export const metadata: Metadata = {
   description:
     "Ephemeral pastes with optional passcodes, expirations, and burn-after-read sharing.",
   applicationName: "PasteWin",
+  icons: {
+    icon: [{ url: "/icon", type: "image/png" }],
+    apple: [{ url: "/apple-icon", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
