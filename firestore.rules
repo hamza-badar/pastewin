@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// PasteWin keeps all client SDK access locked down.
+// Reads and writes happen exclusively through Next.js API routes
+// using the Firebase Admin SDK (service account credentials).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
