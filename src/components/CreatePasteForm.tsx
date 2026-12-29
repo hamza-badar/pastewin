@@ -11,6 +11,7 @@ import {
   type ExpirationOption,
 } from "@/lib/types";
 import { LinedEditor } from "./LinedEditor";
+import { PasteCount } from "./PasteCount";
 import { ShareSuccess } from "./ShareSuccess";
 
 export function CreatePasteForm() {
@@ -23,6 +24,7 @@ export function CreatePasteForm() {
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<CreatePasteResponse | null>(null);
   const [pending, startTransition] = useTransition();
+  const [statsBump, setStatsBump] = useState(0);
 
   const charsLeft = MAX_CONTENT_LENGTH - content.length;
   const isBurn = expiration === "burn";
@@ -68,6 +70,7 @@ export function CreatePasteForm() {
           setError(data.error || "Could not create paste.");
           return;
         }
+        setStatsBump((n) => n + 1);
         setCreated(data as CreatePasteResponse);
       } catch {
         setError("Network error. Please try again.");
@@ -108,6 +111,7 @@ export function CreatePasteForm() {
           Drop notes or code, choose how long they live, and send a quiet link.
           Optional passcodes keep curious eyes out.
         </p>
+        <PasteCount bump={statsBump} />
       </div>
 
       <div className="grid gap-5">

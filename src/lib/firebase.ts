@@ -52,3 +52,5 @@ export function getDb(): Firestore {
 }
 
 export const PASTES_COLLECTION = "pastes";
+export const STATS_COLLECTION = "stats";
+export const GLOBAL_STATS_DOC = "global";

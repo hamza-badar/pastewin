@@ -2,7 +2,12 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { customAlphabet } from "nanoid";
 import { generateSalt, hashPasscode, verifyPasscode } from "./crypto";
 import { isExpired, resolveExpiration, toIso } from "./expiration";
-import { getDb, PASTES_COLLECTION } from "./firebase";
+import {
+  getDb,
+  GLOBAL_STATS_DOC,
+  PASTES_COLLECTION,
+  STATS_COLLECTION,
+} from "./firebase";
 import type {
   CreatePasteRequest,
   CreatePasteResponse,
@@ -126,7 +131,19 @@ export async function createPaste(input: {
     passcodeSalt,
   };
 
-  await getDb().collection(PASTES_COLLECTION).doc(id).set(doc);
+  const db = getDb();
+  const batch = db.batch();
+  batch.set(db.collection(PASTES_COLLECTION).doc(id), doc);
+  // Lifetime total — survives burns/expiry so the counter keeps climbing
+  batch.set(
+    db.collection(STATS_COLLECTION).doc(GLOBAL_STATS_DOC),
+    {
+      pasteCount: FieldValue.increment(1),
+      updatedAt: FieldValue.serverTimestamp(),
+    },
+    { merge: true }
+  );
+  await batch.commit();
 
   return {
     id,
@@ -135,6 +152,18 @@ export async function createPaste(input: {
     burnAfterRead,
     hasPasscode: Boolean(passcode),
   };
+}
+
+export async function getTotalPasteCount(): Promise<number> {
+  const snap = await getDb()
+    .collection(STATS_COLLECTION)
+    .doc(GLOBAL_STATS_DOC)
+    .get();
+  if (!snap.exists) return 0;
+  const value = snap.data()?.pasteCount;
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.floor(value))
+    : 0;
 }
 
 type ConsumeResult =
